@@ -5,13 +5,44 @@ import data from './questions.json'
 import {submitApplication} from './submit'
 import s from './page.module.css'
 
+import {ageKey, fieldRules, isShortKey, telegramKey, type ShortKey} from './fieldRules'
+
+function ShortAnswer({fieldKey, required}:{fieldKey:ShortKey; required:boolean}) {
+ const rule=fieldRules[fieldKey]
+ const telegram=fieldKey===telegramKey
+ const age=fieldKey===ageKey
+ const [value,setValue]=useState('')
+ const [warning,setWarning]=useState('')
+ const allowed=telegram?/^[A-Za-z]*$/:age?/^[0-9]*$/:/^\p{L}*$/u
+ const control=<input name={fieldKey} required={required} value={value}
+   pattern={rule.pattern.source} title={rule.hint}
+   aria-labelledby={fieldKey} aria-describedby={fieldKey+'-hint'}
+   inputMode={age?'numeric':'text'} autoCapitalize={telegram?'none':undefined}
+   autoComplete={telegram?'off':age?'off':'given-name'} spellCheck={false}
+   placeholder={telegram?'username':age?'Возраст':'Имя'}
+   onChange={event=>{
+     const typed=event.currentTarget.value
+     const next=telegram?typed.replace(/^@/,''):typed
+     if(!allowed.test(next)||next.length>rule.maxLength){
+       setWarning(telegram?'Нужны только английские буквы.':age?'Введи до трёх цифр.':'Введи имя буквами.')
+       return
+     }
+     setValue(next)
+     setWarning('')
+   }}/>
+ return <>
+   {telegram?<label className={s.telegramField}><span aria-hidden="true">@</span>{control}</label>:control}
+   <small id={fieldKey+'-hint'} aria-live="polite">{warning||rule.hint}</small>
+ </>
+}
+
 function Question({i}:{i:number}) {
  const f=data.fields[i]
  const [other,setOther]=useState(false)
  const props={name:f.key,required:f.required,maxLength:5000,'aria-labelledby':f.key}
  return <fieldset>
   <legend id={f.key}><b>{String(i+1).padStart(2,'0')}</b> {f.title}{!f.required && <em>По желанию</em>}</legend>
-  {f.type===0 ? <input {...props} pattern={i===2?"@[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]":i===1?"[1-9][0-9]{0,2}":".*\\S.*"} title={i===2?"Введи @ и ник Telegram, например @nikmorus":undefined} inputMode={i===1?'numeric':'text'} placeholder={['Имя','Возраст','@username'][i]}/> :
+  {isShortKey(f.key) ? <ShortAnswer fieldKey={f.key} required={f.required}/> :
    f.type===1 ? <textarea {...props} rows={3}/> :
    <div className={f.type===5?s.scale:s.choices}>{f.options.map(o=><label key={o}>
     <input type="radio" name={f.key} required={f.required} value={o} onChange={()=>setOther(o==='__other_option__')}/>
@@ -44,5 +75,6 @@ export default function Application(){
  </form></>}
  </section></>
 }
+
 
 

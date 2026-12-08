@@ -134,3 +134,7 @@
 .founder header span{color:var(--accent)}.dentScreens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}.dentScreens img{height:clamp(220px,24vw,340px)}
 .page .shortcut{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:max(18px,4vw);margin:0;width:auto;z-index:10;box-shadow:0 3px 20px #140b1d50}
 @media(max-width:750px){.page .caseMedia,.dentScreens{grid-template-columns:1fr}.caseMedia:has(figure:nth-child(3)) figure:first-child{grid-row:auto}.page .caseMedia img,.page .caseMedia:has(figure:nth-child(3)) figure:first-child img{aspect-ratio:auto;height:auto;max-height:360px}.page .founder header{grid-template-columns:94px minmax(0,1fr);gap:14px}.page .founder header .amount{font-size:clamp(26px,7vw,44px);margin-top:10px}.page .shortcut{padding:12px 20px}.page .messages img{aspect-ratio:auto}.page .payments img{padding:4px}.dentScreens img{height:auto;max-height:360px}}
+.application .telegramField{display:flex;align-items:center;gap:0;cursor:text;padding:0 14px}
+.application .telegramField span{color:var(--accent);font-weight:600}
+.application .telegramField input:not([type=radio]){min-width:0;padding:14px 0;border:0;background:transparent;outline:0}
+.application .telegramField:focus-within{outline:3px solid white;outline-offset:3px}

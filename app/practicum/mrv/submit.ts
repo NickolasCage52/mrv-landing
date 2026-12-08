@@ -1,5 +1,6 @@
 'use server'
 import data from './questions.json'
+import {fieldRules, isShortKey, telegramKey} from './fieldRules'
 
 export async function submitApplication(input: FormData) {
   const body = new URLSearchParams({pageHistory:'0', fvv:'1'})
@@ -9,9 +10,13 @@ export async function submitApplication(input: FormData) {
     const error = 'Проверь ответ на вопрос № ' + (i+1)
     if (!value && !f.required) continue
     if (!value || value.length > 5000 || (f.options.length && !f.options.includes(value))) return error
-    if (i === 2 && !/^@[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]$/.test(value)) return 'Введи ник Telegram вместе с @.'
-    if (i === 1 && !/^[1-9][0-9]{0,2}$/.test(value)) return error
-    body.set(f.key,value)
+    if (isShortKey(f.key)) {
+      const plain = f.key === telegramKey ? value.replace(/^@/,'') : value
+      if (!fieldRules[f.key].pattern.test(plain)) return error + '. ' + fieldRules[f.key].hint
+      body.set(f.key, f.key === telegramKey ? '@' + plain : plain)
+    } else {
+      body.set(f.key,value)
+    }
     if (value === '__other_option__' && f.options.length) {
       const key = f.key + '.other_option_response'
       const other = input.get(key)
@@ -29,4 +34,5 @@ export async function submitApplication(input: FormData) {
   }
   return ''
 }
+
 
