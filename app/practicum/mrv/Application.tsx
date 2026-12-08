@@ -22,7 +22,7 @@ function ShortAnswer({fieldKey, required}:{fieldKey:ShortKey; required:boolean})
    placeholder={telegram?'username':age?'Возраст':'Имя'}
    onChange={event=>{
      const typed=event.currentTarget.value
-     const next=telegram?typed.replace(/^@/,''):typed
+     const next=telegram ? typed.trim().replace(/^@/,'').trimStart() : age ? typed.trim() : typed
      if(!allowed.test(next)||next.length>rule.maxLength){
        setWarning(telegram?'Нужны только английские буквы.':age?'Введи до трёх цифр.':'В имени допустимы буквы и пробелы.')
        return

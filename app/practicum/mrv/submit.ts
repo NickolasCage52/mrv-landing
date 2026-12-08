@@ -11,7 +11,7 @@ export async function submitApplication(input: FormData) {
     if (!value && !f.required) continue
     if (!value || value.length > 5000 || (f.options.length && !f.options.includes(value))) return error
     if (isShortKey(f.key)) {
-      const plain = f.key === telegramKey ? value.replace(/^@/,'') : value
+      const plain = f.key === telegramKey ? value.replace(/^@/,'').trimStart() : value
       if (!fieldRules[f.key].pattern.test(plain)) return error + '. ' + fieldRules[f.key].hint
       const normalized = f.key === nameKey ? plain.replace(/\p{Zs}+/gu, ' ') : plain
       body.set(f.key, f.key === telegramKey ? '@' + normalized : normalized)
