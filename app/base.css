@@ -1,0 +1,2 @@
+@font-face{font-family:Montserrat;src:url('/fonts/montserrat-variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--font-montserrat:Montserrat}*{box-sizing:border-box}body{margin:0;background:#140b1d;font-family:Montserrat,sans-serif}figure{margin:0}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}

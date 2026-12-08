@@ -1,0 +1,48 @@
+'use client'
+import {useState, useRef} from 'react'
+
+import data from './questions.json'
+import {submitApplication} from './submit'
+import s from './page.module.css'
+
+function Question({i}:{i:number}) {
+ const f=data.fields[i]
+ const [other,setOther]=useState(false)
+ const props={name:f.key,required:f.required,maxLength:5000,'aria-labelledby':f.key}
+ return <fieldset>
+  <legend id={f.key}><b>{String(i+1).padStart(2,'0')}</b> {f.title}{!f.required && <em>По желанию</em>}</legend>
+  {f.type===0 ? <input {...props} pattern={i===2?"@[A-Za-z][A-Za-z0-9_]{3,30}[A-Za-z0-9]":i===1?"[1-9][0-9]{0,2}":".*\\S.*"} title={i===2?"Введи @ и ник Telegram, например @nikmorus":undefined} inputMode={i===1?'numeric':'text'} placeholder={['Имя','Возраст','@username'][i]}/> :
+   f.type===1 ? <textarea {...props} rows={3}/> :
+   <div className={f.type===5?s.scale:s.choices}>{f.options.map(o=><label key={o}>
+    <input type="radio" name={f.key} required={f.required} value={o} onChange={()=>setOther(o==='__other_option__')}/>
+    {o==='__other_option__'?'Другое':o}
+   </label>)}</div>}
+  {f.options.includes('__other_option__') && <input hidden={!other} disabled={!other} required={other} pattern=".*\S.*" maxLength={5000} aria-label="Свой вариант" placeholder="Свой вариант" name={f.key+'.other_option_response'}/>}
+ </fieldset>
+}
+export default function Application(){
+ const [state,setState]=useState('idle')
+ const busy=useRef(false)
+ return <>
+ <section id="apply" className={s.application}>
+ {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p>Чтобы мы нашли твою заявку, нажми на кнопку и напиши Никите в Telegram.</p><a href={"https://t.me/nikmorus?text="+encodeURIComponent("Привет! Я заполнил анкету MRV.")}>Написать Никите в Telegram ↗</a></div>:<>
+ <h2>Заполни анкету MRV</h2><p>Расскажем о программе и условиях. Можно задать вопросы и решить, подходит ли тебе формат. Заявка ни к чему не обязывает.</p><p>12 вопросов · 3–5 минут. Три вопроса можно пропустить.</p>
+ <form method="post" onSubmit={async e=>{
+   e.preventDefault()
+   if(busy.current)return
+   busy.current=true
+   const answers=new FormData(e.currentTarget)
+   setState('pending')
+   try{setState(await submitApplication(answers)||'done')}
+   catch{setState('Не удалось подтвердить отправку. Ответы остались на странице. Проверь соединение.')}
+   finally{busy.current=false}
+ }}>
+ <div inert={state==='pending'}>{data.fields.map((f,i)=><Question key={f.key} i={i}/>)}</div>
+ <p>Ответы сохраняются в Google Forms. Напишем тебе в Telegram, чтобы обсудить программу.</p>
+ <button disabled={state==='pending'}>{state==='pending'?'Отправляем…':'Отправить анкету'}</button>
+ {state!=='pending'&&state!=='idle'&&<p role="alert">{state}</p>}
+ </form></>}
+ </section></>
+}
+
+
