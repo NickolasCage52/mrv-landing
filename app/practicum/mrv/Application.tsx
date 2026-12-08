@@ -16,7 +16,7 @@ function ShortAnswer({fieldKey, required}:{fieldKey:ShortKey; required:boolean})
  const allowed=telegram?/^[A-Za-z]*$/:age?/^[0-9]*$/:/^\p{L}*$/u
  const control=<input name={fieldKey} required={required} value={value}
    pattern={rule.pattern.source} title={rule.hint}
-   aria-labelledby={fieldKey} aria-describedby={fieldKey+'-hint'}
+   aria-labelledby={fieldKey} aria-describedby={warning ? fieldKey+'-hint' : undefined}
    inputMode={age?'numeric':'text'} autoCapitalize={telegram?'none':undefined}
    autoComplete={telegram?'off':age?'off':'given-name'} spellCheck={false}
    placeholder={telegram?'username':age?'Возраст':'Имя'}
@@ -32,7 +32,7 @@ function ShortAnswer({fieldKey, required}:{fieldKey:ShortKey; required:boolean})
    }}/>
  return <>
    {telegram?<label className={s.telegramField}><span aria-hidden="true">@</span>{control}</label>:control}
-   <small id={fieldKey+'-hint'} aria-live="polite">{warning||rule.hint}</small>
+   {warning && <small id={fieldKey+'-hint'} role="status">{warning}</small>}
  </>
 }
 
