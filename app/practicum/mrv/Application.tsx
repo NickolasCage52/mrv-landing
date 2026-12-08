@@ -13,7 +13,7 @@ function ShortAnswer({fieldKey, required}:{fieldKey:ShortKey; required:boolean})
  const age=fieldKey===ageKey
  const [value,setValue]=useState('')
  const [warning,setWarning]=useState('')
- const allowed=telegram?/^[A-Za-z]*$/:age?/^[0-9]*$/:/^\p{L}*$/u
+ const allowed=telegram?/^[A-Za-z]*$/:age?/^[0-9]*$/:/^[\p{L}\p{Zs}]*$/u
  const control=<input name={fieldKey} required={required} value={value}
    pattern={rule.pattern.source} title={rule.hint}
    aria-labelledby={fieldKey} aria-describedby={warning ? fieldKey+'-hint' : undefined}
@@ -24,7 +24,7 @@ function ShortAnswer({fieldKey, required}:{fieldKey:ShortKey; required:boolean})
      const typed=event.currentTarget.value
      const next=telegram?typed.replace(/^@/,''):typed
      if(!allowed.test(next)||next.length>rule.maxLength){
-       setWarning(telegram?'Нужны только английские буквы.':age?'Введи до трёх цифр.':'Введи имя буквами.')
+       setWarning(telegram?'Нужны только английские буквы.':age?'Введи до трёх цифр.':'В имени допустимы буквы и пробелы.')
        return
      }
      setValue(next)

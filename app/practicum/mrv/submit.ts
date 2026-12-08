@@ -1,6 +1,6 @@
 'use server'
 import data from './questions.json'
-import {fieldRules, isShortKey, telegramKey} from './fieldRules'
+import {fieldRules, isShortKey, nameKey, telegramKey} from './fieldRules'
 
 export async function submitApplication(input: FormData) {
   const body = new URLSearchParams({pageHistory:'0', fvv:'1'})
@@ -13,7 +13,8 @@ export async function submitApplication(input: FormData) {
     if (isShortKey(f.key)) {
       const plain = f.key === telegramKey ? value.replace(/^@/,'') : value
       if (!fieldRules[f.key].pattern.test(plain)) return error + '. ' + fieldRules[f.key].hint
-      body.set(f.key, f.key === telegramKey ? '@' + plain : plain)
+      const normalized = f.key === nameKey ? plain.replace(/\p{Zs}+/gu, ' ') : plain
+      body.set(f.key, f.key === telegramKey ? '@' + normalized : normalized)
     } else {
       body.set(f.key,value)
     }
