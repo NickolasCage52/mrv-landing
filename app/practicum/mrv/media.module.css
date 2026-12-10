@@ -1,0 +1,121 @@
+.preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.preview > img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+.preview > span {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: white;
+  background: #190f20df;
+  border: 1px solid #ffffff44;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.viewer[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px,3vh,40px) clamp(12px,3vw,48px);
+  border: 0;
+  background: #100c14;
+  color: white;
+}
+.viewer::backdrop {background: #100c14}
+:global(body):has(.viewer[open]) { overflow: hidden }
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 12px;
+  font-size: 16px;
+}
+.toolbar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.viewer[open] > img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  background: none;
+  max-width: 100%;
+  max-height: 100%;
+  align-self: center;
+  justify-self: center;
+  object-fit: contain;
+  border-radius: 0;
+}
+.workGrid, .receipts, .projects, .dent {
+  display: grid;
+  gap: clamp(16px,2vw,30px);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.workGrid, .receipts { margin-top: 16px }
+.samples { margin-top: clamp(26px,4vw,50px) }
+.samples h3:not(:first-child) { margin-top: 34px }
+.samples .receipts {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),310px));
+  padding-block: 18px;
+  border-block: 1px solid var(--line);
+}
+.receipts figure { display: grid; gap: 10px; align-content: start }
+.receipts .preview { width: min(100%,310px) }
+.workGrid figcaption, .projects figcaption, .dent figcaption {
+  margin-top: 10px;
+  line-height: 1.4;
+}
+.chat {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+}
+.chat .preview { width: min(100%,450px) }
+.chat .preview:nth-of-type(2) { justify-self: end; width: 100% }
+.profile {display: flex; align-items: center; gap: 16px}
+.profile img {max-width: 92px; aspect-ratio: 1; object-fit: cover; border-radius: 50%}
+.profile span { display: block; color: var(--accent); font-size: 14px; margin-bottom: 6px }
+.projects {grid-template-columns: minmax(0,1fr); width:100%; max-width: 660px}
+.dent {grid-template-columns: 1fr 1fr 1.75fr; margin-top: 28px; align-items: start}
+@media (min-width: 851px) {
+  .projects:has(figure:nth-child(2)) { gap: 24px }
+}
+@media (max-width: 850px) {
+  .projects { max-width: none }
+  .chat { max-width: 580px }
+}
+@media (max-width: 620px) {
+  .workGrid, .receipts, .dent {grid-template-columns:minmax(0,1fr)}
+  .receipts .preview {width:min(100%,350px)}
+  .profile img {max-width:76px}
+  .dent .preview {max-width:420px}
+  .chat .preview {width:100%}
+}

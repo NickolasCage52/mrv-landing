@@ -1,4 +1,6 @@
 import css from './page.module.css'
+import media from './media.module.css'
+import Screenshot from './Screenshot'
 
 const students = [
   {name:'Альберт', age:24, amounts:['240 000 ₽','85 000 ₽'], result:'420 000 ₽', period:'заказов за три месяца', story:'Первый заказ Альберт взял через две недели личной работы. Сделка была на 240 000 ₽. Среди его проектов — сервис поиска сотрудников для общепита и сайт ивент-агентства.', images:[['slide-48','Альберт'],['slide-41','Сервис поиска сотрудников для общепита'],['slide-52','Сайт ивент-агентства Альберта']]},
@@ -8,9 +10,16 @@ const students = [
 
 export function PersonalCases(){
   return students.map(({name,age,result,period,story,images,amounts})=><section className={css.caseStudy} key={name}>
-    <header><span>Ученики в личной работе</span><h2>{name}, {age} {age===16?'лет':'года'}</h2>
-      <strong className={css.amount}>{result}</strong><b>{period}</b><p>{story}</p><div className={css.caseAmounts} aria-label="Суммы из кейса">{amounts.map(amount=><span key={amount}>{amount}</span>)}</div></header>
-    <div className={css.caseMedia}>{images.map(([file,alt])=><figure key={file}><img loading="lazy" src={'/mrv/'+file+'.webp'} alt={alt}/><figcaption>{alt}</figcaption></figure>)}</div>
+    <header>
+      <div className={media.profile}>
+        <img loading="lazy" src={'/mrv/'+images[0][0]+'.webp'} alt={images[0][1]}/>
+        <div><span>Ученики в личной работе</span><h2>{name}, {age} {age===16?'лет':'года'}</h2></div>
+      </div>
+      <strong className={css.amount}>{result}</strong><b>{period}</b><p>{story}</p>
+      <div className={css.caseAmounts} aria-label="Суммы из кейса">{amounts.map(amount=><span key={amount}>{amount}</span>)}</div>
+    </header>
+    <div className={media.projects}>{images.slice(1).map(([file,alt])=>
+      <figure key={file}><Screenshot file={file} alt={alt}/><figcaption>{alt}</figcaption></figure>)}</div>
   </section>)
 }
 
