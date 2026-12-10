@@ -6,7 +6,7 @@ import styles from './media.module.css'
 
 export default function Screenshot({ file, alt }: { file: string; alt: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
-  const src = '/mrv/' + file + '.webp'
+  const src = '/mrv/' + (file.endsWith('.jpg') ? file : file + '.webp')
   return <>
     <button type="button" className={styles.preview} aria-label={'Увеличить изображение — ' + alt}
       aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>

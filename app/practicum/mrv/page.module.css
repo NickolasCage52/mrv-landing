@@ -170,3 +170,4 @@
  .page .hero .intro p{font-size:14px;margin:8px 0}
  .page .hero .intro a{margin-top:12px}
 }
+.origin p,.split p,.vladLead p,.page section p {white-space:pre-line}

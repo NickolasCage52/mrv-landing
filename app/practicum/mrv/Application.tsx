@@ -2,6 +2,7 @@
 import {useState, useRef} from 'react'
 
 import data from './questions.json'
+import copy from './formCopy.json'
 import {submitApplication} from './submit'
 import s from './page.module.css'
 
@@ -58,8 +59,9 @@ export default function Application(){
  const busy=useRef(false)
  return <>
  <section id="apply" className={s.application}>
- {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p>Спасибо! Напиши менеджеру Влада в Telegram, чтобы обсудить программу и условия участия.</p><a href={managerUrl}>Написать менеджеру Влада в Telegram ↗</a></div>:<>
- <h2>Заполни анкету MRV</h2><p>Мы с Владом прочитаем ответы и расскажем, как проходит обучение и сколько оно стоит. Задашь вопросы и решишь, подходит ли тебе формат. Заявка ни к чему не обязывает.</p><p>12 вопросов · 3–5 минут. Три вопроса можно пропустить.</p>
+ {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p>{data.thanks}</p><a href={managerUrl}>Написать менеджеру Влада в Telegram ↗</a></div>:<>
+ <h2>{copy.invitation[0]}</h2>
+ {copy.invitation.slice(1).map(line => <p key={line}>{line}</p>)}
  <form method="post" onSubmit={async e=>{
    e.preventDefault()
    if(busy.current)return
@@ -77,7 +79,3 @@ export default function Application(){
  </form></>}
  </section></>
 }
-
-
-
-
