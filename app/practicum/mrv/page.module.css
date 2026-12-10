@@ -148,7 +148,7 @@
 .page .messages{display:grid;grid-template-columns:1fr;margin:0;gap:9px;width:100%}
 .page .messages img,.page .messages img:last-child{width:100%;height:auto;max-height:125px;aspect-ratio:auto;background:transparent;object-position:left center}
 
-.page .caseStudy{align-items:center;padding-block:clamp(24px,3vw,48px)}
+.page .caseStudy{align-items:start;padding-block:clamp(24px,3vw,48px)}
 .page .caseMedia{align-items:center;gap:12px}.page .caseMedia img{max-height:190px;aspect-ratio:auto;object-fit:contain;background:transparent}
 .page .caseMedia:has(figure:nth-child(3)) figure:first-child img{aspect-ratio:auto;max-height:250px}
 .caseAmounts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.caseAmounts span{padding:4px 12px;border:1px solid var(--line);border-radius:8px;color:var(--accent);font-weight:600}
@@ -171,3 +171,5 @@
  .page .hero .intro a{margin-top:12px}
 }
 .origin p,.split p,.vladLead p,.page section p {white-space:pre-line}
+.page .highlight {color: #ffdb69; font-weight: 650}
+.page h1 em,.page .amount,.page .deals b {color: #ffdb69}

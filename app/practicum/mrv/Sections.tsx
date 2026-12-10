@@ -1,3 +1,4 @@
+import Highlights from './Highlights'
 import css from './page.module.css'
 import copy from './formCopy.json'
 import media from './media.module.css'
@@ -11,38 +12,36 @@ const students = [
 
 export function PersonalCases(){
   return students.map(({name,age,result,period,story,portrait,projects})=><section className={css.caseStudy} key={name}>
-    <header>
-      <div className={media.profile}>
-        <img loading="lazy" src={'/mrv/'+portrait+'.webp'} alt={name}/>
-        <div><span>Ученики в личной работе</span><h2>{name}, {age} {age===16?'лет':'года'}</h2></div>
-      </div>
-      <strong className={css.amount}>{result}</strong><b>{period}</b><p>{story}</p>
+    <header className={media.profile}>
+      <div className={media.identity}><span>Ученики в личной работе</span><h2>{name}, {age} {age===16?'лет':'года'}</h2></div>
+      <img loading="lazy" src={'/mrv/'+portrait+'.webp'} alt={name}/>
+      <div className={media.caseResult}><strong className={css.amount}>{result}</strong><b>{period}</b>
+        <p><Highlights>{story}</Highlights></p></div>
     </header>
     <div className={media.studentWork}>{projects.map(({amount,title,screens})=>
       <figure key={title}>
-        <span className={media.priceSticker}>{amount}</span>
+        <figcaption>{title}<span className={media.priceSticker}>{amount}</span></figcaption>
         <div className={screens.length > 1 ? media.pairedScreens : undefined}>
           {screens.map((file,index)=><Screenshot key={file} file={file}
             alt={screens.length === 1 ? title : title + (index === 0 ? ' · аналитика' : ' · кабинет мастера')}/>)}
         </div>
-        <figcaption>{title}</figcaption>
       </figure>)}</div>
   </section>)
 }
 
 const details = [
-  "Перед запуском сам проходишь путь клиента. Проверяешь оплату, формы и доступ к данным, показываешь заказчику рабочее демо.",
-  "Выбираешь компании в своей нише. Находишь конкретную задачу и предлагаешь обсудить её с человеком, который принимает решение.",
-  "Объясняешь, что изменится для бизнеса. Согласуешь объём работы, цену и предоплату. Когда появляются новые задачи, оцениваешь их отдельно.",
-  "Задаёшь вопросы на брифе и выясняешь, что стоит за «дорого» или «я подумаю». К концу разговора обе стороны знают следующий шаг.",
-  "Начинаешь новые переговоры, пока ещё ведёшь текущий проект. После сдачи предлагаешь поддержку или ежемесячное ведение.",
+  "Перед запуском сам проходишь путь клиента. Проверяешь оплату, формы и доступ к данным, показываешь заказчику рабочее демо",
+  "Выбираешь компании в своей нише. Находишь конкретную задачу и предлагаешь обсудить её с человеком, который принимает решение",
+  "Объясняешь, что изменится для бизнеса. Согласуешь объём работы, цену и предоплату. Когда появляются новые задачи, оцениваешь их отдельно",
+  "Задаёшь вопросы на брифе и выясняешь, что стоит за «дорого» или «я подумаю». К концу разговора обе стороны знают следующий шаг",
+  "Начинаешь новые переговоры, пока ещё ведёшь текущий проект. После сдачи предлагаешь поддержку или ежемесячное ведение",
 ]
 
 export function Outcomes(){
   return <section>
-    {copy.offer.map(line => <p key={line}>{line}</p>)}
+    {copy.offer.map(line => <p key={line}><Highlights>{line}</Highlights></p>)}
     <h2 className={media.outcomeTitle}>{copy.outcomeTitle}</h2>
     <div className={css.results}>{copy.outcomes.map((title,index)=>
-      <article key={title}><h3>{title}</h3><p>{details[index]}</p></article>)}</div>
+      <article key={title}><h3>{title}</h3><p><Highlights>{details[index]}</Highlights></p></article>)}</div>
   </section>
 }

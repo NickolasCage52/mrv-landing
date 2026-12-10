@@ -120,9 +120,16 @@
 }
 .chat .preview { width: min(100%,450px) }
 .chat .preview:nth-of-type(2) { justify-self: end; width: 100% }
-.profile {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(12px,1.6vw,24px)}
-.profile img {width: 100%; max-width: 260px; height: auto; border-radius: 10px}
-.profile span { display: block; color: var(--accent); font-size: 14px; margin-bottom: 6px }
+.profile {display: grid; gap: 14px; align-content: start}
+.profile img {width: 100%; height: auto; border-radius: 10px}
+.identity span {display: block; color: var(--accent); font-size: 14px; margin-bottom: 4px}
+.caseResult > b {display: block; color: var(--copy); white-space: normal}
+.profile .caseResult > strong {margin-top: 0}
+@media (min-width: 621px) and (max-width: 850px) {
+  .profile {grid-template-columns: minmax(260px,.8fr) 1.2fr; align-items: start; gap: 12px 24px}
+  .profile img {grid-column: 1; grid-row: 1 / 3}
+  .identity, .caseResult {grid-column: 2}
+}
 .projects {grid-template-columns: minmax(0,1fr); width:100%; max-width: 660px}
 .dent { margin-top: 28px }
 @media (min-width: 621px) {
@@ -142,7 +149,7 @@
   .workGrid, .receipts, .dent {grid-template-columns:minmax(0,1fr)}
 
   .profile {grid-template-columns: minmax(0,1fr)}
-  .profile img {width:min(100%,280px)}
+
   .dent .preview {max-width:420px}
   .chat .preview {width:100%}
 }
@@ -153,26 +160,43 @@
   align-items: start;
   gap: clamp(16px,2vw,28px);
 }
-.studentWork figure { position: relative; padding-top: 70px }
+.studentWork figure {min-width: 0}
+.studentWork figure figcaption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  margin: 0;
+  max-width: none;
+  padding: 8px 132px 10px 0;
+  font-size: clamp(16px,1.35vw,20px);
+  font-weight: 600;
+  color: var(--copy);
+}
+
 .priceSticker {
   position: absolute;
-  right: 6px;
-  top: -10px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 102px;
-  height: 102px;
+  width: 142px;
+  height: 142px;
   padding-top: 6px;
   background: url('/mrv/price-sticker.webp') center / contain no-repeat;
   color: #261e12;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 750;
   line-height: 1;
   white-space: nowrap;
   pointer-events: none;
 }
-.pairedScreens { display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6px }
+.studentWork figure:has(.pairedScreens) {width: min(100%,420px); justify-self: center}
+.pairedScreens {display: grid; grid-template-columns: repeat(2,minmax(0,205px)); justify-content: center; align-items: start; gap: 10px}
 @media (max-width:620px) {
-  .studentWork { grid-template-columns:minmax(0,1fr);gap:8px }
+  .studentWork {gap: 18px}
+  .priceSticker {width: 124px; height: 124px; font-size: 15px}
+  .studentWork figure figcaption {padding-right: 114px; min-height: 72px}
 }

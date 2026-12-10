@@ -1,4 +1,5 @@
 'use client'
+import Highlights from './Highlights'
 import {useState, useRef} from 'react'
 
 import data from './questions.json'
@@ -59,9 +60,9 @@ export default function Application(){
  const busy=useRef(false)
  return <>
  <section id="apply" className={s.application}>
- {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p>{data.thanks}</p><a href={managerUrl}>Написать менеджеру Влада в Telegram ↗</a></div>:<>
+ {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p><Highlights>{data.thanks}</Highlights></p><a href={managerUrl}>Написать менеджеру Влада в Telegram ↗</a></div>:<>
  <h2>{copy.invitation[0]}</h2>
- {copy.invitation.slice(1).map(line => <p key={line}>{line}</p>)}
+ {copy.invitation.slice(1).map(line => <p key={line}><Highlights>{line}</Highlights></p>)}
  <form method="post" onSubmit={async e=>{
    e.preventDefault()
    if(busy.current)return
