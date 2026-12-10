@@ -118,11 +118,11 @@
 .caseMedia img{border-radius:12px}
 .caseMedia figure:only-child,.messages img:last-child{grid-column:1/-1}
 .page .split{display:block}.messages{margin:28px auto 0;align-items:center;max-width:1060px}.messages img{max-width:none}.messages img:last-child{width:min(100%,560px);justify-self:center}
-.vladLead{grid-template-columns:minmax(180px,.6fr) 1.4fr;margin:32px 0}.vladLead img{max-height:430px;object-fit:contain}
+.vladLead{grid-template-columns:minmax(0,360px) minmax(0,1fr);margin:18px 0;gap:clamp(24px,4vw,60px)}.vladLead img{width:100%;height:auto;border-radius:10px}
 .deals,.bonuses{grid-template-columns:1fr 1fr;align-items:start;gap:28px}.deals img{aspect-ratio:2/1;object-fit:contain;background:#21132b;border-radius:12px}.deals article>div{padding:18px 0}.deals b{display:block;margin:10px 0;font-size:1.4em}
 .bonuses{margin-top:24px}.bonuses article,.results article{border-top:1px solid var(--line);padding:24px 0}.results{margin-top:26px}.results article{grid-template-columns:.8fr 1.2fr}.results article p{margin:0}
 .page .modules{display:block;max-width:980px;margin:32px auto}.modules details[open]{background:#201329}.modules details{padding:0}.modules summary{padding:20px 52px 20px 18px;font-size:1.12em}.modules summary:after{right:18px;top:18px}.page .modules details div{margin:0;padding:12px 24px}.modules details div:last-child{padding-bottom:24px}
-@media(max-width:850px){.page .hero,.page .caseStudy,.vladLead,.deals,.bonuses,.results article{grid-template-columns:1fr}.page .art{max-width:350px}.vladLead img{max-height:300px}.messages{grid-template-columns:1fr}.caseMedia{grid-template-columns:1fr}.caseMedia img{max-height:340px;object-fit:contain}.results article{gap:10px}.modules summary{padding-left:0}.modules details[open] summary{padding-left:12px}}
+@media(max-width:850px){.page .hero,.page .caseStudy,.vladLead,.deals,.bonuses,.results article{grid-template-columns:1fr}.page .art{max-width:350px}.vladLead img{max-width:320px}.messages{grid-template-columns:1fr}.caseMedia{grid-template-columns:1fr}.caseMedia img{max-height:340px;object-fit:contain}.results article{gap:10px}.modules summary{padding-left:0}.modules details[open] summary{padding-left:12px}}
 .page .tiles,.page .payments,.page .messages,.page .caseMedia,.page .dentScreens{align-items:start;gap:clamp(12px,1.5vw,22px)}
 .tiles figure,.payments figure,.caseMedia figure,.dentScreens figure{min-width:0}
 .page .tiles img,.page .payments img,.caseMedia img,.dentScreens img,.page .messages img{width:100%;object-fit:contain;background:#21152a;border-radius:10px}
@@ -147,7 +147,7 @@
 .page .split{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,68px);align-items:center}
 .page .messages{display:grid;grid-template-columns:1fr;margin:0;gap:9px;width:100%}
 .page .messages img,.page .messages img:last-child{width:100%;height:auto;max-height:125px;aspect-ratio:auto;background:transparent;object-position:left center}
-.page .vladLead{grid-template-columns:minmax(120px,.45fr) 1.55fr;margin:18px 0;gap:24px}.page .vladLead img{max-height:210px}
+
 .page .caseStudy{align-items:center;padding-block:clamp(24px,3vw,48px)}
 .page .caseMedia{align-items:center;gap:12px}.page .caseMedia img{max-height:190px;aspect-ratio:auto;object-fit:contain;background:transparent}
 .page .caseMedia:has(figure:nth-child(3)) figure:first-child img{aspect-ratio:auto;max-height:250px}
@@ -160,7 +160,7 @@
  .page .messages{grid-template-columns:repeat(2,minmax(0,1fr))}.page .messages img:last-child{grid-column:1/-1;max-width:65%;justify-self:start}
  .page .caseMedia{grid-template-columns:repeat(2,minmax(0,1fr))}.page .caseMedia img,.page .caseMedia:has(figure:nth-child(3)) figure:first-child img{max-height:190px}
  .page .caseMedia:has(figure:nth-child(3)) figure:first-child{grid-row:span 2}
- .page .vladLead{grid-template-columns:1fr}.page .vladLead img{display:block;max-height:180px;justify-self:start;width:auto}
+
 }
 @media(max-width:480px){.page .messages{grid-template-columns:1fr}.page .messages img:last-child{max-width:100%}.page .messages img{max-height:95px}}
 @media(max-width:850px){.page .hero .art{max-height:clamp(100px,calc(100svh - 540px),238px)}}
