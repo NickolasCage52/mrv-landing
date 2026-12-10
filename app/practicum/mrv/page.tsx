@@ -64,9 +64,10 @@ export default function MRV(){
       <article><h3>Личное сопровождение</h3><p>Вся программа группы и встреча с Никитой один на один каждую неделю. На личном созвоне разбираешь свою сделку или разработку и договариваешься с Никитой о следующем шаге.</p></article></div>
 
     </section>
-    <Application managerHandle={process.env.MRV_MANAGER_TELEGRAM}/><ApplyShortcut/>
+    <Application/><ApplyShortcut/>
   </main>
 }
+
 
 
 
