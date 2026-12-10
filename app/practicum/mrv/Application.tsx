@@ -51,13 +51,15 @@ function Question({i}:{i:number}) {
   {f.options.includes('__other_option__') && <input hidden={!other} disabled={!other} required={other} pattern=".*\S.*" maxLength={5000} aria-label="Свой вариант" placeholder="Свой вариант" name={f.key+'.other_option_response'}/>}
  </fieldset>
 }
-export default function Application(){
+export default function Application({managerHandle}:{managerHandle?:string}){
+ const manager=(managerHandle||'').trim().replace(/^@/,'')
+ const managerUrl=/^[A-Za-z0-9_]{5,32}$/.test(manager) ? 'https://t.me/'+manager+'?text='+encodeURIComponent('Привет! Я заполнил анкету MRV.') : undefined
  const [state,setState]=useState('idle')
  const busy=useRef(false)
  return <>
  <section id="apply" className={s.application}>
- {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p>Чтобы мы нашли твою заявку, нажми на кнопку и напиши Никите в Telegram.</p><a href={"https://t.me/nikmorus?text="+encodeURIComponent("Привет! Я заполнил анкету MRV.")}>Написать Никите в Telegram ↗</a></div>:<>
- <h2>Заполни анкету MRV</h2><p>Расскажем о программе и условиях. Можно задать вопросы и решить, подходит ли тебе формат. Заявка ни к чему не обязывает.</p><p>12 вопросов · 3–5 минут. Три вопроса можно пропустить.</p>
+ {state==='done'?<div role="status" ref={el=>{el?.scrollIntoView()}}><h2>Анкета отправлена</h2><p>Спасибо! Мы свяжемся с тобой в Telegram по нику из анкеты.</p>{managerUrl && <a href={managerUrl}>Написать менеджеру Влада в Telegram ↗</a>}</div>:<>
+ <h2>Заполни анкету MRV</h2><p>Мы с Владом прочитаем ответы и расскажем, как проходит обучение и сколько оно стоит. Задашь вопросы и решишь, подходит ли тебе формат. Заявка ни к чему не обязывает.</p><p>12 вопросов · 3–5 минут. Три вопроса можно пропустить.</p>
  <form method="post" onSubmit={async e=>{
    e.preventDefault()
    if(busy.current)return
