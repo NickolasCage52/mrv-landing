@@ -120,11 +120,17 @@
 }
 .chat .preview { width: min(100%,450px) }
 .chat .preview:nth-of-type(2) { justify-self: end; width: 100% }
-.profile {display: flex; align-items: center; gap: 16px}
-.profile img {max-width: 92px; aspect-ratio: 1; object-fit: cover; border-radius: 50%}
+.profile {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: clamp(12px,1.6vw,24px)}
+.profile img {width: 100%; max-width: 260px; height: auto; border-radius: 10px}
 .profile span { display: block; color: var(--accent); font-size: 14px; margin-bottom: 6px }
 .projects {grid-template-columns: minmax(0,1fr); width:100%; max-width: 660px}
-.dent {grid-template-columns: 1fr 1fr 1.75fr; margin-top: 28px; align-items: start}
+.dent { margin-top: 28px }
+@media (min-width: 621px) {
+  /* Column weights follow the three original image aspect ratios. */
+  .dent { grid-template-columns: minmax(0,.7767fr) minmax(0,.75fr) minmax(0,1.8395fr); row-gap: 10px }
+  .dent figure { display: grid; grid-row: span 2; grid-template-rows: subgrid }
+  .dent figure figcaption { margin-top: 0 }
+}
 @media (min-width: 851px) {
   .projects:has(figure:nth-child(2)) { gap: 24px }
 }
@@ -135,7 +141,8 @@
 @media (max-width: 620px) {
   .workGrid, .receipts, .dent {grid-template-columns:minmax(0,1fr)}
 
-  .profile img {max-width:76px}
+  .profile {grid-template-columns: minmax(0,1fr)}
+  .profile img {width:min(100%,280px)}
   .dent .preview {max-width:420px}
   .chat .preview {width:100%}
 }

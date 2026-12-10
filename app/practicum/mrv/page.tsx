@@ -38,7 +38,7 @@ export default function MRV(){
     </section>
     <section className={css.split}><div><h2>Многие нас просили, и мы сделали</h2>
       {copy.requests.map(line => <p key={line}>{line}</p>)}</div>
-      <div className={media.chat}>{[17,20,42].map((id,i)=><Screenshot key={id} file={'slide-'+id} alt={'Сообщение участника о продолжении практикума · '+(i+1)}/>)}</div>
+      <div className={media.chat}>{[17,20,42,10,55,66,24].map((id,i)=><Screenshot key={id} file={'slide-'+id} alt={'Сообщение участника о продолжении практикума · '+(i+1)}/>)}</div>
     </section>
     <section><h2>Как Влад прошёл этот путь</h2>
       <div className={css.vladLead}><img src="/mrv/vlad.webp" loading="lazy" alt="Влад за работой во время реалити"/><div>

@@ -4,7 +4,6 @@ import media from './media.module.css'
 type Item = readonly [file: string, caption: string]
 
 export const sites: readonly Item[] = [
-  ['slide-29', 'Выездная мафия'],
   ['dive', 'Дайвинг в Нячанге'],
   ['events', 'Организация мероприятий'],
   ['slide-44', 'Бухгалтерское бюро'],
