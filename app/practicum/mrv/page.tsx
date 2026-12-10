@@ -48,10 +48,10 @@ export default function MRV(){
       <article><Screenshot file="slide-65" alt="Каталог тортов для мероприятий"/><div><h3>Торты для мероприятий</h3><b>290 000 ₽</b><p>Второй проект — сайт для продажи тортов. Покупатель может посмотреть работы кондитера и выбрать торт к своему празднику.</p></div></article></div>
     </section>
     <section className={css.founder}><header><img src="/practicum/nikita.jpg" alt="Никита Морус" loading="lazy"/><div><span>Кейс Никиты Моруса</span><h2>DentMetric</h2><strong className={css.amount}>1 570 000 ₽</strong><p>Итоговая стоимость проекта за 11 месяцев работы.</p></div></header>
-      <p>Мы начали с задачи за 15 000 ₽. За 11 месяцев выросли до системы, в которой мастер ведёт свою работу, а компания распределяет заявки от страховых между мастерами. Меня пригласили на международное мероприятие, где представили приложение. К проекту подключился крупный инвестор.</p>
+      <p>Мы начали с задачи за 15 000 ₽. За 11 месяцев выросли до системы, в которой мастер ведёт свою работу, а компания распределяет заявки от страховых между мастерами. К проекту подключился крупный инвестор.</p>
       <div className={media.dent}><figure><Screenshot file="dentmetric-workspace" alt="Рабочее место мастера в DentMetric"/><figcaption>Рабочее место мастера и заявки от страховых</figcaption></figure>
       <figure><Screenshot file="dentmetric-markup" alt="Разметка повреждений кузова в DentMetric"/><figcaption>Оценка повреждений на схеме автомобиля</figcaption></figure>
-      <figure><Screenshot file="story-35" alt="Международное мероприятие, на котором представили приложение"/><figcaption>Презентация приложения на мероприятии</figcaption></figure></div>
+      <figure><Screenshot file="story-35" alt="Презентация DentMetric на международном мероприятии"/><figcaption>Международное мероприятие, где представили моё приложение DentMetric</figcaption></figure></div>
     </section>
     <PersonalCases/>
     <Outcomes/>

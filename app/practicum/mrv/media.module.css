@@ -139,3 +139,33 @@
   .dent .preview {max-width:420px}
   .chat .preview {width:100%}
 }
+
+.studentWork {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: clamp(16px,2vw,28px);
+}
+.studentWork figure { position: relative; padding-top: 70px }
+.priceSticker {
+  position: absolute;
+  right: 6px;
+  top: -10px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 102px;
+  height: 102px;
+  padding-top: 6px;
+  background: url('/mrv/price-sticker.webp') center / contain no-repeat;
+  color: #261e12;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pairedScreens { display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:6px }
+@media (max-width:620px) {
+  .studentWork { grid-template-columns:minmax(0,1fr);gap:8px }
+}
